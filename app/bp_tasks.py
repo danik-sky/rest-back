@@ -47,12 +47,15 @@ def task_is_done(id):
 
 @bp.route("/tasks/<int:id>/delete", methods=["POST"])
 def task_is_delete(id):
-    task_delete(id)
+    do_sql("DELETE FROM tasks WHERE id = (?)", (id, ))
     return redirect(url_for("tasks.tasks"))
 
 @bp.route("/tasks/sort/date", methods=["POST"])
 def sort_date():
-    sort_by_date()
+    do_sql("CREATE TABLE IF NOT EXISTS tasks_sorted (id INTEGER PRIMARY KEY, title TEXT NOT NULL, priority TEXT NOT NULL, deadline TEXT, is_done INTEGER DEFAULT 0)")
+    do_sql("INSERT INTO tasks_sorted (title, priority, deadline, is_done) SELECT title, priority, deadline, is_done FROM tasks ORDER BY deadline IS NULL, deadline ASC")
+    do_sql("DROP TABLE tasks")
+    do_sql("ALTER TABLE tasks_sorted RENAME TO tasks")
     return redirect(url_for("tasks.tasks"))
 
 @bp.route("/tasks/sort/priority", methods=["POST"])

@@ -35,6 +35,7 @@ def create():
         message = 'Неккоректное имя пользователя'
         form.task_name.data = ""
         return render_template("Tasks.html", form=form, message=message)
+    name = name.strip()
     priority = form.priority.data
     deadline = form.deadline.data
     form.task_name.data = ""

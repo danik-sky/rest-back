@@ -1,5 +1,5 @@
 from flask_wtf import FlaskForm
-from wtforms import StringField, SubmitField, DateField, SelectField
+from wtforms import StringField, SubmitField, DateField, SelectField, PasswordField
 from wtforms.validators import DataRequired, Optional
 
 class TasksForm(FlaskForm):
@@ -18,13 +18,13 @@ class TasksForm(FlaskForm):
 
 class UserForm(FlaskForm):
     username = StringField("Имя пользователя ")
-    password = StringField("Пароль ")
+    password = PasswordField("Пароль ")
     login = SubmitField("Войти")
     register = SubmitField("Зарегистрироваться")
 
 class RegisterForm(FlaskForm):
     username = StringField("Имя пользователя ")
-    password = StringField("Пароль ")
+    password = PasswordField("Пароль ")
     submit_password = StringField("Подтвердите пароль ")
     login = SubmitField("Войти")
     register = SubmitField("Зарегистрироваться")

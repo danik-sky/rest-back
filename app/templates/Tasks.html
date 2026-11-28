@@ -1,5 +1,6 @@
 <form method="POST">
     {{ form.hidden_tag() }}
+    <p>{{ form.quit() }}</p>
     {{ form.task_name.label }}{{ form.task_name() }}
     {{ form.priority.label }}{{ form.priority() }}
     {{ form.deadline.label }}{{ form.deadline() }}
@@ -12,17 +13,17 @@
     </p>
     {% for task in tasks %}
     <p>
-        Задача {{ task[0] }}: {{ task[1] }}, 
-        Приоритет: {{ task[2] }}, 
-        {% if task[3] %} Дэдлайн: {{ task[3] }}, {% endif %} 
-        {% if task[4] == 0 %} 
+        Задача {{ task[1] }}: {{ task[2] }}, 
+        Приоритет: {{ task[3] }}, 
+        {% if task[4] %} Дэдлайн: {{ task[4] }}, {% endif %} 
+        {% if task[5] == 0 %} 
         Не выполнена. 
-        {% set _ = form.done.__setattr__('name', 'done_' ~ task[0]) %}
-        {% set _ = form.delete.__setattr__('name', 'delete_' ~ task[0]) %}
+        {% set _ = form.done.__setattr__('name', 'done_' ~ task[1]) %}
+        {% set _ = form.delete.__setattr__('name', 'delete_' ~ task[1]) %}
         {{ form.done() }} {{ form.delete() }}
         {% else %} 
         Выполнена. 
-        {% set _ = form.delete.__setattr__('name', 'delete_' ~ task[0]) %}
+        {% set _ = form.delete.__setattr__('name', 'delete_' ~ task[1]) %}
         {{ form.delete }}
         {% endif %}
     </p>

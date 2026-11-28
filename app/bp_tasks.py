@@ -1,9 +1,14 @@
-from flask import Blueprint, render_template, url_for, redirect, request
+from flask import Blueprint, render_template, url_for, redirect, request, session
 from forms import TasksForm
 from datetime import datetime
 from sql import *
 
 bp = Blueprint("tasks", __name__)
+
+@bp.before_request
+def check():
+    if "user_id" not in session:
+        return redirect(url_for("auth.login"))
 
 @bp.route("/tasks", methods=["GET", "POST"])
 def tasks():
@@ -13,6 +18,9 @@ def tasks():
     if request.method == "POST":
         if form.validate_on_submit() and form.submit_task.data:
             return redirect(url_for("tasks.create"), code=307)
+        if form.quit.data:
+            session.pop("user_id")
+            return redirect(url_for("auth.login"))
         if form.date_sort.data:
             return redirect(url_for("tasks.sort_date"), code=307)
         elif form.priority_sort.data:

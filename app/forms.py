@@ -15,3 +15,9 @@ class TasksForm(FlaskForm):
     delete = SubmitField("Удалить")
     date_sort = SubmitField("Отсортировать по дате")
     priority_sort = SubmitField("Отсоритровать по приоритету")
+
+class UserForm(FlaskForm):
+    username = StringField("Имя пользователя ", validators=[DataRequired()])
+    password = StringField("Пароль ", validators=[DataRequired()])
+    login = SubmitField("Войти")
+    register = SubmitField("Зарегистрироваться")

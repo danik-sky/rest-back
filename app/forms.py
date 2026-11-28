@@ -17,7 +17,14 @@ class TasksForm(FlaskForm):
     priority_sort = SubmitField("Отсоритровать по приоритету")
 
 class UserForm(FlaskForm):
-    username = StringField("Имя пользователя ", validators=[DataRequired()])
-    password = StringField("Пароль ", validators=[DataRequired()])
+    username = StringField("Имя пользователя ")
+    password = StringField("Пароль ")
+    login = SubmitField("Войти")
+    register = SubmitField("Зарегистрироваться")
+
+class RegisterForm(FlaskForm):
+    username = StringField("Имя пользователя ")
+    password = StringField("Пароль ")
+    submit_password = StringField("Подтвердите пароль ")
     login = SubmitField("Войти")
     register = SubmitField("Зарегистрироваться")

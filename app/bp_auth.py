@@ -1,5 +1,5 @@
 from flask import Blueprint, render_template
-from forms import UserForm
+from forms import UserForm, RegisterForm
 
 bp = Blueprint("auth", __name__)
 
@@ -8,3 +8,8 @@ bp = Blueprint("auth", __name__)
 def login():
     form = UserForm()
     return render_template("Login.html", form=form)
+
+@bp.route("/register")
+def register():
+    form = RegisterForm()
+    return render_template("Register.html", form=form)

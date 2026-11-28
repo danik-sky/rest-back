@@ -8,7 +8,7 @@ bp = Blueprint("tasks", __name__)
 @bp.route("/tasks", methods=["GET", "POST"])
 def tasks():
     form = TasksForm()
-    do_sql("CREATE TABLE IF NOT EXISTS tasks (id INTEGER PRIMARY KEY, title TEXT NOT NULL, priority TEXT NOT NULL, deadline TEXT, is_done INTEGER DEFAULT 0)")
+    do_sql("CREATE TABLE IF NOT EXISTS tasks (user_id INTEGER, id INTEGER PRIMARY KEY, title TEXT NOT NULL, priority TEXT NOT NULL, deadline TEXT, is_done INTEGER DEFAULT 0, FOREIGN KEY (user_id) REFERENCES user (id))")
     message=""
     if request.method == "POST":
         if form.validate_on_submit() and form.submit_task.data:
@@ -54,16 +54,16 @@ def task_is_delete(id):
 
 @bp.route("/tasks/sort/date", methods=["POST"])
 def sort_date():
-    do_sql("CREATE TABLE IF NOT EXISTS tasks_sorted (id INTEGER PRIMARY KEY, title TEXT NOT NULL, priority TEXT NOT NULL, deadline TEXT, is_done INTEGER DEFAULT 0)")
-    do_sql("INSERT INTO tasks_sorted (title, priority, deadline, is_done) SELECT title, priority, deadline, is_done FROM tasks ORDER BY deadline IS NULL, deadline ASC")
+    do_sql("CREATE TABLE IF NOT EXISTS tasks_sorted (user_id INTEGER, id INTEGER PRIMARY KEY, title TEXT NOT NULL, priority TEXT NOT NULL, deadline TEXT, is_done INTEGER DEFAULT 0, FOREIGN KEY (user_id) REFERENCES user (id))")
+    do_sql("INSERT INTO tasks_sorted (user_id, title, priority, deadline, is_done) SELECT user_id, title, priority, deadline, is_done FROM tasks ORDER BY deadline IS NULL, deadline ASC")
     do_sql("DROP TABLE tasks")
     do_sql("ALTER TABLE tasks_sorted RENAME TO tasks")
     return redirect(url_for("tasks.tasks"))
 
 @bp.route("/tasks/sort/priority", methods=["POST"])
 def sort_priority():
-    do_sql("CREATE TABLE IF NOT EXISTS tasks_sorted (id INTEGER PRIMARY KEY, title TEXT NOT NULL, priority TEXT NOT NULL, deadline TEXT, is_done INTEGER DEFAULT 0 )")
-    do_sql("INSERT INTO tasks_sorted (title, priority, deadline, is_done) SELECT title, priority, deadline, is_done FROM tasks ORDER BY CASE priority WHEN 'high' THEN 1 WHEN 'medium' THEN 2 ELSE 3 END ASC")
+    do_sql("CREATE TABLE IF NOT EXISTS tasks_sorted (user_id INTEGER, id INTEGER PRIMARY KEY, title TEXT NOT NULL, priority TEXT NOT NULL, deadline TEXT, is_done INTEGER DEFAULT 0, FOREIGN KEY (user_id) REFERENCES user (id))")
+    do_sql("INSERT INTO tasks_sorted (user_id, title, priority, deadline, is_done) SELECT user_id, title, priority, deadline, is_done FROM tasks ORDER BY CASE priority WHEN 'high' THEN 1 WHEN 'medium' THEN 2 ELSE 3 END ASC")
     do_sql("DROP TABLE tasks")
     do_sql("ALTER TABLE tasks_sorted RENAME TO tasks")
     return redirect(url_for("tasks.tasks"))

@@ -1,5 +1,15 @@
 import sqlite3
 
+def do_sql(string, attributes=None):
+    con = sqlite3.connect("example.db")
+    cursor = con.cursor()
+    if attributes:
+        cursor.execute(string, attributes)
+    else:
+        cursor.execute(string)
+    con.commit()
+    con.close()
+
 def create_task(name, priority, deadline=None):
     con = sqlite3.connect("example.db")
     cursor = con.cursor()

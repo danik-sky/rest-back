@@ -1,14 +1,13 @@
 from flask import Blueprint, render_template, url_for, redirect, request
 from forms import TasksForm
 from datetime import datetime
-from crud import *
+from sql import *
 
 bp = Blueprint("tasks", __name__)
 
 @bp.route("/tasks", methods=["GET", "POST"])
 def tasks():
     form = TasksForm()
-    message = ''
     if request.method == "POST":
         if form.validate_on_submit() and form.submit_task.data:
             return redirect(url_for("tasks.create"), code=307)
@@ -37,7 +36,7 @@ def create():
     priority = form.priority.data
     deadline = form.deadline.data
     form.task_name.data = ""
-    create_task(name, priority, deadline)
+    do_sql("INSERT INTO tasks (title, priority, deadline) VALUES (?, ?, ?)", (name, priority, deadline))
     return redirect(url_for("tasks.tasks"))
 
 @bp.route("/tasks/<int:id>/done", methods=["POST"])

@@ -60,5 +60,8 @@ def sort_date():
 
 @bp.route("/tasks/sort/priority", methods=["POST"])
 def sort_priority():
-    sort_by_priority()
+    do_sql("CREATE TABLE IF NOT EXISTS tasks_sorted (id INTEGER PRIMARY KEY, title TEXT NOT NULL, priority TEXT NOT NULL, deadline TEXT, is_done INTEGER DEFAULT 0 )")
+    do_sql("INSERT INTO tasks_sorted (title, priority, deadline, is_done) SELECT title, priority, deadline, is_done FROM tasks ORDER BY CASE priority WHEN 'high' THEN 1 WHEN 'medium' THEN 2 ELSE 3 END ASC")
+    do_sql("DROP TABLE tasks")
+    do_sql("ALTER TABLE tasks_sorted RENAME TO tasks")
     return redirect(url_for("tasks.tasks"))

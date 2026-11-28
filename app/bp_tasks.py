@@ -8,6 +8,7 @@ bp = Blueprint("tasks", __name__)
 @bp.route("/tasks", methods=["GET", "POST"])
 def tasks():
     form = TasksForm()
+    do_sql("CREATE TABLE IF NOT EXISTS tasks (id INTEGER PRIMARY KEY, title TEXT NOT NULL, priority TEXT NOT NULL, deadline TEXT, is_done INTEGER DEFAULT 0)")
     message=""
     if request.method == "POST":
         if form.validate_on_submit() and form.submit_task.data:

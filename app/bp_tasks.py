@@ -32,7 +32,8 @@ def tasks():
             elif "delete" in name:
                 id = int(name.split("_")[1])
                 return redirect(url_for("tasks.task_is_delete", id=id), code=307)
-    all_tasks = do_sql("SELECT * FROM tasks", fetch=True)
+    user_id = session["user_id"]
+    all_tasks = do_sql("SELECT * FROM tasks WHERE user_id = (?)", (user_id, ), fetch=True)
     return render_template("Tasks.html", form=form, message=message, tasks=all_tasks)
 
 @bp.route("/create", methods=["POST"])
@@ -47,17 +48,20 @@ def create():
     priority = form.priority.data
     deadline = form.deadline.data
     form.task_name.data = ""
-    do_sql("INSERT INTO tasks (title, priority, deadline) VALUES (?, ?, ?)", (name, priority, deadline))
+    user_id = session["user_id"]
+    do_sql("INSERT INTO tasks (user_id, title, priority, deadline) VALUES (?, ?, ?, ?)", (user_id, name, priority, deadline))
     return redirect(url_for("tasks.tasks"))
 
 @bp.route("/tasks/<int:id>/done", methods=["POST"])
 def task_is_done(id):
-    do_sql("UPDATE tasks SET is_done = 1 WHERE id = (?)", (id, ))
+    user_id = session["user_id"]
+    do_sql("UPDATE tasks SET is_done = 1 WHERE id = (?) AND user_id = (?)", (id, user_id))
     return redirect(url_for("tasks.tasks"))
 
 @bp.route("/tasks/<int:id>/delete", methods=["POST"])
 def task_is_delete(id):
-    do_sql("DELETE FROM tasks WHERE id = (?)", (id, ))
+    user_id = session["user_id"]
+    do_sql("DELETE FROM tasks WHERE id = (?) AND user_id = (?)", (id, user_id))
     return redirect(url_for("tasks.tasks"))
 
 @bp.route("/tasks/sort/date", methods=["POST"])

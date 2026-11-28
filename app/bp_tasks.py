@@ -12,6 +12,10 @@ def tasks():
     if request.method == "POST":
         if form.validate_on_submit() and form.submit_task.data:
             return redirect(url_for("tasks.create"), code=307)
+        if form.date_sort.data:
+            return redirect(url_for("tasks.sort_date"), code=307)
+        elif form.priority_sort.data:
+            return redirect(url_for("tasks.sort_priority"), code=307)
         for name in request.form:
             if "done" in name:
                 id = int(name.split("_")[1])
@@ -19,10 +23,6 @@ def tasks():
             elif "delete" in name:
                 id = int(name.split("_")[1])
                 return redirect(url_for("tasks.task_is_delete", id=id), code=307)
-            elif "date" in name:
-                return redirect(url_for("tasks.sort_date"), code=307)
-            elif "priority" in name:
-                return redirect(url_for("tasks.sort_priority"), code=307)
     all_tasks = get_all_tasks()
     return render_template("Tasks.html", form=form, message=message, tasks=all_tasks)
 

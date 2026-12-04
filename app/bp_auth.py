@@ -9,7 +9,6 @@ bp = Blueprint("auth", __name__)
 @bp.route("/login", methods=["GET", "POST"])
 def login():
     form = UserForm()
-    do_sql("CREATE TABLE IF NOT EXISTS user (id INTEGER PRIMARY KEY , username TEXT NOT NULL, password_hash TEXT NOT NULL)")
     if request.method == "POST":
         if form.login.data:
             name = form.username.data

@@ -1,6 +1,7 @@
+<p><a href="{{ url_for('auth.register') }}">Регистрация</a></p>
+
 <form method="POST">
     {{ form.hidden_tag() }}
-    <p>{{ form.register() }}</p>
     {{ form.username.label }}{{ form.username() }}
     {{ form.password.label }}{{ form.password() }}
     {{ form.login() }}

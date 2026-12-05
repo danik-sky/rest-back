@@ -1,6 +1,7 @@
+<p><a href="{{ url_for('auth.login') }}">Войти</a></p>
+
 <form method="POST">
     {{ form.hidden_tag() }}
-    <p>{{ form.login() }}</p>
     {{ form.username.label }}{{ form.username() }}
     {{ form.password.label }}{{ form.password() }}
     {{ form.submit_password.label }}{{ form.submit_password() }}

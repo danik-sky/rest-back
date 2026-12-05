@@ -1,10 +1,18 @@
 <form method="POST">
     {{ form.hidden_tag() }}
     <p>{{ form.quit() }}</p>
+</form>
+
+<form method="POST">
+    {{ form.hidden_tag() }}
     {{ form.task_name.label }}{{ form.task_name() }}
     {{ form.priority.label }}{{ form.priority() }}
     {{ form.deadline.label }}{{ form.deadline() }}
     {{ form.submit_task() }}
+</form>
+
+<form method="POST">
+    {{ form.hidden_tag() }}
     <p>{{ message }}</p>
     <p>
         Мои задачи

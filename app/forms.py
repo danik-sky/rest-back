@@ -21,11 +21,9 @@ class UserForm(FlaskForm):
     username = StringField("Имя пользователя ")
     password = PasswordField("Пароль ")
     login = SubmitField("Войти")
-    register = SubmitField("Зарегистрироваться")
 
 class RegisterForm(FlaskForm):
     username = StringField("Имя пользователя ")
     password = PasswordField("Пароль ")
     submit_password = PasswordField("Подтвердите пароль ")
-    login = SubmitField("Войти")
     register = SubmitField("Зарегистрироваться")

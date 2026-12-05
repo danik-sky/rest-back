@@ -18,7 +18,6 @@ def login():
             password = form.password.data
             if (not isinstance(password, str)) or (password.strip()==""):
                 return render_template("Login.html", form=form, message='Введите пароль')
-            password = password.strip()
             result = do_sql("SELECT id, password_hash FROM user WHERE username = (?)", (name, ), fetch=True)
             if result:
                 id, password_hash = result[0][0], result[0][1]
@@ -42,20 +41,20 @@ def register():
             if (not isinstance(name, str)) or (name.strip()==""):
                 return render_template("Register.html", form=form, message='Введите имя пользователя')
             name = name.strip()
+            if not(do_sql("SELECT username FROM user WHERE username = (?)", (name, ), fetch=True)):
+                return render_template("Register.html", form=form, message='Пользователь с таким именем уже существует') 
             password = form.password.data
             if (not isinstance(password, str)) or (password.strip()==""):
                 return render_template("Register.html", form=form, message='Введите пароль')
-            password = password.strip()
             submit_password = form.submit_password.data
-            password = form.password.data
             if (not isinstance(submit_password, str)) or (submit_password.strip()==""):
                 return render_template("Register.html", form=form, message='Подтвердите пароль')
             if password!=submit_password:
                 return render_template("Register.html", form=form, message='Пароли не совпадают')
             password_hash = generate_password_hash(password)
             do_sql("INSERT INTO user (username, password_hash) VALUES (?, ?)", (name, password_hash))
-            id = do_sql("SELECT id FROM user WHERE username = (?)", (name, ), fetch=True)[0][0]
-            session["user_id"] = id
+            identificator = do_sql("SELECT id FROM user WHERE username = (?)", (name, ), fetch=True)[0][0]
+            session["user_id"] = identificator
             return redirect(url_for("tasks.tasks"))
         if form.login.data:
             return redirect(url_for("auth.login"))

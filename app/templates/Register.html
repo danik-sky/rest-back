@@ -1,0 +1,10 @@
+<p><a href="{{ url_for('auth.login') }}">Войти</a></p>
+
+<form method="POST">
+    {{ form.hidden_tag() }}
+    {{ form.username.label }}{{ form.username() }}
+    {{ form.password.label }}{{ form.password() }}
+    {{ form.submit_password.label }}{{ form.submit_password() }}
+    {{ form.register() }}
+    <p>{{ message }}</p>
+</form>

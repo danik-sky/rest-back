@@ -1,0 +1,39 @@
+<form method="POST">
+    {{ form.hidden_tag() }}
+    <p>{{ form.quit() }}</p>
+</form>
+
+<form method="POST">
+    {{ form.hidden_tag() }}
+    {{ form.task_name.label }}{{ form.task_name() }}
+    {{ form.priority.label }}{{ form.priority() }}
+    {{ form.deadline.label }}{{ form.deadline() }}
+    {{ form.submit_task() }}
+</form>
+
+<form method="POST">
+    {{ form.hidden_tag() }}
+    <p>{{ message }}</p>
+    <p>
+        Мои задачи
+        {{ form.date_sort() }}
+        {{ form.priority_sort() }}
+    </p>
+    {% for task in tasks %}
+    <p>
+        Задача: {{ task[2] }}, 
+        Приоритет: {{ task[3] }}, 
+        {% if task[4] %} Дэдлайн: {{ task[4] }}, {% endif %} 
+        {% if task[5] == 0 %} 
+        Не выполнена. 
+        {% set _ = form.done.__setattr__('name', 'done_' ~ task[1]) %}
+        {% set _ = form.delete.__setattr__('name', 'delete_' ~ task[1]) %}
+        {{ form.done() }} {{ form.delete() }}
+        {% else %} 
+        Выполнена. 
+        {% set _ = form.delete.__setattr__('name', 'delete_' ~ task[1]) %}
+        {{ form.delete }}
+        {% endif %}
+    </p>
+    {% endfor %}
+</form>

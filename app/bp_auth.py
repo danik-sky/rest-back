@@ -1,7 +1,7 @@
 from flask import Blueprint, render_template, request, redirect, url_for, session
 from forms import UserForm, RegisterForm
 from werkzeug.security import generate_password_hash, check_password_hash
-from sql import *
+from sql import Database
 
 bp = Blueprint("auth", __name__)
 
@@ -18,7 +18,8 @@ def login():
             password = form.password.data
             if (not isinstance(password, str)) or (password.strip()==""):
                 return render_template("Login.html", form=form, message='Введите пароль')
-            result = do_sql("SELECT id, password_hash FROM user WHERE username = (?)", (name, ), fetch=True)
+            with Database() as db:
+                result = db.do_sql("SELECT id, password_hash FROM user WHERE username = (?)", (name, ), fetch=True)
             if result:
                 id, password_hash = result[0][0], result[0][1]
                 if check_password_hash(password_hash, password):
@@ -41,8 +42,9 @@ def register():
             if (not isinstance(name, str)) or (name.strip()==""):
                 return render_template("Register.html", form=form, message='Введите имя пользователя')
             name = name.strip()
-            if not(do_sql("SELECT username FROM user WHERE username = (?)", (name, ), fetch=True)):
-                return render_template("Register.html", form=form, message='Пользователь с таким именем уже существует') 
+            with Database() as db:
+                if db.do_sql("SELECT username FROM user WHERE username = (?)", (name, ), fetch=True):
+                    return render_template("Register.html", form=form, message='Пользователь с таким именем уже существует') 
             password = form.password.data
             if (not isinstance(password, str)) or (password.strip()==""):
                 return render_template("Register.html", form=form, message='Введите пароль')
@@ -52,9 +54,10 @@ def register():
             if password!=submit_password:
                 return render_template("Register.html", form=form, message='Пароли не совпадают')
             password_hash = generate_password_hash(password)
-            do_sql("INSERT INTO user (username, password_hash) VALUES (?, ?)", (name, password_hash))
-            identificator = do_sql("SELECT id FROM user WHERE username = (?)", (name, ), fetch=True)[0][0]
-            session["user_id"] = identificator
+            with Database() as db:
+                db.do_sql("INSERT INTO user (username, password_hash) VALUES (?, ?)", (name, password_hash))
+                identificator = db.do_sql("SELECT id FROM user WHERE username = (?)", (name, ), fetch=True)[0][0]
+                session["user_id"] = identificator
             return redirect(url_for("tasks.tasks"))
         if form.login.data:
             return redirect(url_for("auth.login"))

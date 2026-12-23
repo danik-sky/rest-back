@@ -23,6 +23,7 @@ def login():
             if result:
                 id, password_hash = result[0][0], result[0][1]
                 if check_password_hash(password_hash, password):
+                    session.clear()
                     session["user_id"] = id
                     return redirect(url_for("tasks.tasks"))
                 else:
@@ -57,6 +58,7 @@ def register():
             with Database() as db:
                 db.do_sql("INSERT INTO user (username, password_hash) VALUES (?, ?)", (name, password_hash))
                 identificator = db.do_sql("SELECT id FROM user WHERE username = (?)", (name, ), fetch=True)[0][0]
+                session.clear()
                 session["user_id"] = identificator
             return redirect(url_for("tasks.tasks"))
         if form.login.data:

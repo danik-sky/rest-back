@@ -21,7 +21,13 @@ def tasks():
         if form.validate_on_submit() and form.submit_task.data:
             return redirect(url_for("tasks.create"), code=307)
         if form.quit.data:
-            session.pop("user_id")
+            session.clear()
+            return redirect(url_for("auth.login"))
+        if form.delete_user.data:
+            with Database() as db:
+                db.do_sql("DELETE FROM user WHERE id = (?)", (user_id, ))
+                db.do_sql("DELETE FROM tasks WHERE user_id = (?)", (user_id, ))
+            session.clear()
             return redirect(url_for("auth.login"))
         if form.date_sort.data:
             with Database() as db:

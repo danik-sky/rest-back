@@ -1,6 +1,10 @@
 <form method="POST">
     {{ form.hidden_tag() }}
-    <p>{{ form.quit() }}</p>
+    <p>
+        {{ form.quit() }}
+        {{ form.delete_user() }}
+    </p>
+
 </form>
 
 <form method="POST">

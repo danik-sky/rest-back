@@ -16,6 +16,7 @@ class TasksForm(FlaskForm):
     date_sort = SubmitField("Отсортировать по дате")
     priority_sort = SubmitField("Отсоритровать по приоритету")
     quit = SubmitField("Выйти")
+    delete_user = SubmitField("Удалить аккаунт")
 
 class UserForm(FlaskForm):
     username = StringField("Имя пользователя ")

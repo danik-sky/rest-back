@@ -4,7 +4,7 @@ class Database:
     def __init__(self):
         self.con = None
     def __enter__(self):
-        self.con = sqlite3.connect("example.db")
+        self.con = sqlite3.connect("instance/example.db")
         return self
     def do_sql(self, string, attributes=None, fetch=None):
         cursor = self.con.cursor()
